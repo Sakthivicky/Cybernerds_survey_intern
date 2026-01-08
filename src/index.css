@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* Base Reset */
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', 'Inter', 'Segoe UI', sans-serif !important;
+  letter-spacing: 0.2px;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+  overscroll-behavior: none; /* ✅ Prevents bounce/wiggle scroll globally */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh; /* Ensures full viewport height */
+  font-family: 'Poppins', 'Inter', 'Segoe UI', sans-serif !important;
+  letter-spacing: 0.2px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #ffffff;
+  color: #333333;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+  /* overflow-y: hidden; ✅ Stops vertical micro-scroll on fixed-height pages */
+}
+
+/* React Root should expand fully */
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Code text font */
+code {
+  font-family: 'Source Code Pro', Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Focus outline removed */
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* THEME: Dark mode styling */
+body.dark {
+  background-color: #0d0d0d !important;
+  color: #ffffff;
+}
+
+/* Reusable helpers */
+.nav-shadow {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+}
+
+.glass {
+  background: rgba(40, 40, 40, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Layout: content below fixed navbar */
+.page-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  /* ✅ Adjusted spacing for visual balance */
+  padding-top: 20px; /* Reduced from 180px to move content slightly up */
+  padding-bottom: 100px;
+
+  min-height: 100vh;
+  background-color: transparent;
+  animation: fadeIn 0.4s ease-in;
+  box-sizing: border-box;
+}
+
+/* Mobile optimization */
+@media (max-width: 600px) {
+  .page-content {
+    padding-top: 70px; /* Reduced from 150px for better fit on small screens */
+    padding-bottom: 80px;
+  }
+}
+
+/* ✅ Safety: prevent white bottom gaps */
+html,
+body,
+#root {
+  height: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+}
+
+/* ✅ Smooth background transition */
+body,
+body.dark {
+  transition: background-color 0.3s ease;
+}
